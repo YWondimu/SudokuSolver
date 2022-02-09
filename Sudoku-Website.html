@@ -1,0 +1,642 @@
+<!DOCTYPE hyml>
+<html lang="en">
+  <head>
+    <title>Sudoku Solver</title>
+    <style>
+      input {
+        border-style: solid;
+        width: 50px;
+        height: 50px;
+        margin: 5px;
+        font-size: 50px;
+        text-align: center;
+      }
+      /* input:nth-of-type(3) {
+        margin-left: 50px;;
+        background-color: red;
+      } */
+      div.row-of-three {
+        display: inline;
+        margin-left: 50px;
+      }
+      div.row-3 {
+        margin-bottom: 50px;
+      }
+      div.row-6 {
+        margin-bottom: 50px;
+      }
+
+    </style>
+  </head>
+  <body>
+    <p id="myHello"></p>
+    <div class="row-1">
+      <div class="row-of-nine">
+        <div class="row-of-three">
+          <input class="input-row-1 input-col-1" type="text">
+          <input class="input-row-1 input-col-2" type="text">
+          <input class="input-row-1 input-col-3" type="text">
+        </div>
+        <div class="row-of-three">
+          <input class="input-row-1 input-col-4" type="text">
+          <input class="input-row-1 input-col-5" type="text">
+          <input class="input-row-1 input-col-6" type="text">
+        </div>
+        <div class="row-of-three">
+          <input class="input-row-1 input-col-7" type="text">
+          <input class="input-row-1 input-col-8" type="text">
+          <input class="input-row-1 input-col-9" type="text">
+        </div>
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="row-of-nine">
+        <div class="row-of-three">
+          <input class="input-row-2 input-col-1" type="text">
+          <input class="input-row-2 input-col-2" type="text">
+          <input class="input-row-2 input-col-3" type="text">
+        </div>
+        <div class="row-of-three">
+          <input class="input-row-2 input-col-4" type="text">
+          <input class="input-row-2 input-col-5" type="text">
+          <input class="input-row-2 input-col-6" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-2 input-col-7" type="text">
+          <input class="input-row-2 input-col-8" type="text">
+          <input class="input-row-2 input-col-9" type="text">
+        </div>  
+      </div>
+    </div>
+    <div class="row-3">
+      <div class="row-of-nine">
+        <div class="row-of-three">
+          <input class="input-row-3 input-col-1" type="text">
+          <input class="input-row-3 input-col-2" type="text">
+          <input class="input-row-3 input-col-3" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-3 input-col-4" type="text">
+          <input class="input-row-3 input-col-5" type="text">
+          <input class="input-row-3 input-col-6" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-3 input-col-7" type="text">
+          <input class="input-row-3 input-col-8" type="text">
+          <input class="input-row-3 input-col-9" type="text">
+        </div>  
+      </div>
+    </div>
+
+    <div class="row-4">
+      <div class="row-of-nine">
+        <div class="row-of-three">
+          <input class="input-row-4 input-col-1" type="text">
+          <input class="input-row-4 input-col-2" type="text">
+          <input class="input-row-4 input-col-3" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-4 input-col-4" type="text">
+          <input class="input-row-4 input-col-5" type="text">
+          <input class="input-row-4 input-col-6" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-4 input-col-7" type="text">
+          <input class="input-row-4 input-col-8" type="text">
+          <input class="input-row-4 input-col-9" type="text">
+        </div>  
+      </div>
+    </div>
+    <div class="row-5">
+      <div class="row-of-nine">
+        <div class="row-of-three">
+          <input class="input-row-5 input-col-1" type="text">
+          <input class="input-row-5 input-col-2" type="text">
+          <input class="input-row-5 input-col-3" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-5 input-col-4" type="text">
+          <input class="input-row-5 input-col-5" type="text">
+          <input class="input-row-5 input-col-6" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-5 input-col-7" type="text">
+          <input class="input-row-5 input-col-8" type="text">
+          <input class="input-row-5 input-col-9" type="text">
+        </div>  
+      </div>
+    </div>
+    <div class="row-6">
+      <div class="row-of-nine">
+        <div class="row-of-three">
+          <input class="input-row-6 input-col-1" type="text">
+          <input class="input-row-6 input-col-2" type="text">
+          <input class="input-row-6 input-col-3" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-6 input-col-4" type="text">
+          <input class="input-row-6 input-col-5" type="text">
+          <input class="input-row-6 input-col-6" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-6 input-col-7" type="text">
+          <input class="input-row-6 input-col-8" type="text">
+          <input class="input-row-6 input-col-9" type="text">
+        </div>  
+      </div>
+    </div>
+
+    <div class="row-7">
+      <div class="row-of-nine">
+        <div class="row-of-three">
+          <input class="input-row-7 input-col-1" type="text">
+          <input class="input-row-7 input-col-2" type="text">
+          <input class="input-row-7 input-col-3" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-7 input-col-4" type="text">
+          <input class="input-row-7 input-col-5" type="text">
+          <input class="input-row-7 input-col-6" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-7 input-col-7" type="text">
+          <input class="input-row-7 input-col-8" type="text">
+          <input class="input-row-7 input-col-9" type="text">
+        </div>  
+      </div>
+    </div>
+    <div class="row-8">
+      <div class="row-of-nine">
+        <div class="row-of-three">
+          <input class="input-row-8 input-col-1" type="text">
+          <input class="input-row-8 input-col-2" type="text">
+          <input class="input-row-8 input-col-3" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-8 input-col-4" type="text">
+          <input class="input-row-8 input-col-5" type="text">
+          <input class="input-row-8 input-col-6" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-8 input-col-7" type="text">
+          <input class="input-row-8 input-col-8" type="text">
+          <input class="input-row-8 input-col-9" type="text">
+        </div>  
+      </div>
+    </div>
+    <div class="row-9">
+      <div class="row-of-nine">
+        <div class="row-of-three">
+          <input class="input-row-9 input-col-1" type="text">
+          <input class="input-row-9 input-col-2" type="text">
+          <input class="input-row-9 input-col-3" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-9 input-col-4" type="text">
+          <input class="input-row-9 input-col-5" type="text">
+          <input class="input-row-9 input-col-6" type="text">
+        </div>  
+        <div class="row-of-three">
+          <input class="input-row-9 input-col-7" type="text">
+          <input class="input-row-9 input-col-8" type="text">
+          <input class="input-row-9 input-col-9" type="text" onfocus="style.backgroundColor='red'" onblur="style.background=''" value="1" onchange="alert('You made a change!')">
+        </div>  
+      </div>
+    </div>
+
+    <button id="resetButton">Reset</button>
+    <button id="solveSudokuButton">Solve Sudoku</button>
+    <button id="loadExampleButton">Load Example</button>
+    
+    <script src="sudokuSolverFile.js"></script>
+    <script src="test1.js"></script>
+
+    <script>
+
+      //onkeydown, if arrowkey up/down/left/right, do one of 4 functions
+      //and if focus on one of the input elements (loop through to check)
+      //then using that elements index, go to up/down/left/right depending on key direction
+
+      //give each input element an onkeydown event handler, with the following function:
+      //if input element has focus
+      //if key is arrowkey up/down/left/right
+      //turn focus on for input element to up/down/left/right
+
+      const moveFocusUp = function (arrayOfInputElements, i) {
+        if (i < 9) {
+          //If already on top row, go to bottom row.
+          arrayOfInputElements[i + 9*8].focus();
+        } else {
+          arrayOfInputElements[i - 9].focus();
+        }
+      }
+      const moveFocusDown = function (arrayOfInputElements, i) {
+        if (i > 71) {
+          //If already on bottom row, go to top row
+          arrayOfInputElements[i - 9*8].focus();
+        } else {
+          arrayOfInputElements[i + 9].focus();
+        }
+      }
+      const moveFocusLeft = function (arrayOfInputElements, i) {
+        if (i % 9 === 0) {
+          //If already on left-most column, go to right-most column
+          arrayOfInputElements[i + 8].focus();
+        } else {
+          arrayOfInputElements[i - 1].focus();
+        }
+      }
+      const moveFocusRight = function (arrayOfInputElements, i) {
+        if ((i + 1) % 9 === 0) {
+          //If already on right-most column, go to left-most column
+          arrayOfInputElements[i - 8].focus();
+        } else {
+          arrayOfInputElements[i + 1].focus();
+        }
+      }
+
+      const moveFocusIfArrowKeyPressed = function (event, arrayOfInputElements, i) {
+        let currentElement = arrayOfInputElements[i];
+        if (currentElement === document.activeElement && event.key === "ArrowUp") {
+          moveFocusUp(arrayOfInputElements, i);
+        } else if (currentElement === document.activeElement && event.key === "ArrowDown") {
+          moveFocusDown(arrayOfInputElements, i);
+        } else if (currentElement === document.activeElement && event.key === "ArrowLeft") {
+          moveFocusLeft(arrayOfInputElements, i);
+        } else if (currentElement === document.activeElement && event.key === "ArrowRight") {
+          moveFocusRight(arrayOfInputElements, i);
+        }
+      }
+
+      const someFunction = function () {
+        alert('Some function invoked!');
+      };
+      // arrayOfInputElements = document.getElementsByTagName("input");
+      // arrayOfInputElements[80].addEventListener("keydown",function () {myKeydownFunction(event)});
+
+      //This IIFE creates an event handler for each input element.
+      //The event handler moves the focus per the arrow keys when they are pressed.
+      (function (){
+        alert('IIFE Function invoked! Hurrah! Huzzah! Hurrah-Huzzah!');
+        // const moveFocusIfArrowKeyPressed = function (selector, event) {
+        //   if (selector.hasFocus()) {
+        //     if (event.key === "ArrowUp") {
+        //       alert('ArrowUp pressed!');
+        //     }
+        //   }
+        // };
+        alert('IIFE works up to here abcd');
+        arrayOfInputElements = document.getElementsByTagName('input');
+        for (let i = 0; i < 81; i++) {
+          arrayOfInputElements[i].addEventListener(
+            "keydown",
+            function() { moveFocusIfArrowKeyPressed(event, arrayOfInputElements, i) }
+            // function() { moveFocusIfArrowKeyPressed(arrayOfInputElements[i], event) }
+          );
+        }
+      })();
+
+
+
+      //loop through elements, checking if hasFocus(). 
+      //If hasFocus, then
+        //
+
+      //TO ADD:
+      //1 Saving feature: Save As Matrix 1. Load Matrix 1, etc.
+      //2 "animation" of solver in action
+      //3 Allow use of arrow keys to move between input fields.
+
+
+      //This is a 9 by 9 matrix. Its elements consist of the input elements of the sudoku grid. Note: These elements in this matrix are html elements, not integers.
+      //To access a value or integer in the html element, e.g. of the first element, use "arrayOfSudokuInputElements[0][0].value".
+      const matrixOfSudokuInputElements = [];
+      for (let i = 0; i < 9; i++) {
+        selector = "input-row-" + (i + 1);
+        matrixOfSudokuInputElements[i] = document.getElementsByClassName(selector);
+      }
+
+      //TO DO: Need a function that will check if the values put into the sudoku grid are valid. (I.e. only integers between 1 and 9 inclusive.)
+
+      //This creates an onclick listener for the reset button, and assigns the below function to that listener.
+      //If the reset button is clicked, the below function will delete all values from the input fields of the sudoku matrix.
+      const resetSudoku = function (selectorMatrix) {
+        const arrayOfInputs = document.getElementsByTagName('input');
+        for (let i = 0; i<selectorMatrix.length; i++) {
+          for (let j = 0; j<selectorMatrix.length; j++) {
+            selectorMatrix[i][j].value = '';
+            arrayOfInputs[j + i*9].style.backgroundColor = '';
+          }
+        }
+        //TO DO: Should I define the clearValuesInSudokuGrid function in this function instead of the global namespace?
+        //This clears the inputArray matrix of numbers, and replaces them with dots ("."). Assumes that inputMatrix is a 9 by 9 matrix.
+        //I'm using dots instead of 0's because they look better when printed.
+        (function () {
+          alert('in clearing IIFE');
+          for (let i =0; i < 9; i++) {
+            for (let j = 0; j < 9; j++) {
+              valuesInSudokuGrid[i][j] = '.';
+            }
+          }
+        })();
+        alert(valuesInSudokuGrid);
+      };
+      document.querySelector("#resetButton").addEventListener(
+        "click",
+        function () { resetSudoku(matrixOfSudokuInputElements) }
+      );
+    
+
+      //This matrix will contain the values in the sudoku grid.
+      const valuesInSudokuGrid = [
+        ['.','.','.',  '.','.','.',  '.','.','.'],
+        ['.','.','.',  '.','.','.',  '.','.','.'],
+        ['.','.','.',  '.','.','.',  '.','.','.'],
+
+        ['.','.','.',  '.','.','.',  '.','.','.'],
+        ['.','.','.',  '.','.','.',  '.','.','.'],
+        ['.','.','.',  '.','.','.',  '.','.','.'],
+
+        ['.','.','.',  '.','.','.',  '.','.','.'],
+        ['.','.','.',  '.','.','.',  '.','.','.'],
+        ['.','.','.',  '.','.','.',  '.','.','.']
+      ];
+
+      //This matrix can be loaded to the sudoku grid to quickly and easily demonstrate to a user the solver in action.
+      const exampleSudokuToSolve = [
+        ['.','.','.',  '.', 4 ,'.',  '.','.','.'],
+        ['.', 7 ,'.',  '.', 5 , 8 ,   9 , 3 ,'.'],
+        ['.','.', 8 ,   9 ,'.','.',  '.', 1 ,'.'],
+
+        ['.','.','.',  '.','.','.',  '.','.','.'],
+        ['.','.', 6 ,   7 ,'.','.',   5 ,'.', 2 ],
+        [ 8 , 2 , 5 ,  '.','.', 3 ,   4 ,'.','.'],
+
+        ['.', 9 ,'.',  '.','.','.',  '.','.', 8 ],
+        ['.','.', 4 ,  '.', 8 ,'.',  '.', 6 ,'.'],
+        ['.','.','.',   3 ,'.','.',  '.','.','.']
+      ];
+
+      //TO COMPLETE
+      //This function loads the exampleSudokuToSove matrix to the sudoku grid.
+      const loadExampleSudokuToGrid = function () {
+        const arrayOfInputs = document.getElementsByTagName('input');
+        //First, clear the grid and reset valuesInSudokuGrid
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            arrayOfInputs[j + i*9].value = '';
+            arrayOfInputs[j + i*9].style.backgroundColor = '';
+            valuesInSudokuGrid[i][j] = '.';
+          }
+        }
+        //Then load the example sudoku into the grid and the valuesInSudoku grid matrix
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            if (exampleSudokuToSolve[i][j] !== '.') {
+              arrayOfInputs[j + i*9].value = exampleSudokuToSolve[i][j];
+              arrayOfInputs[j + i*9].style.backgroundColor = "green";
+              valuesInSudokuGrid[i][j] = exampleSudokuToSolve[i][j];
+            }
+          }
+        }
+      }
+
+      //This adds the loadExampleSudoku function to the click event of the #loadExampleButton button.
+      document.querySelector('#loadExampleButton').addEventListener("click", loadExampleSudokuToGrid);
+
+      //This is a helper function that checks if a value is within a range of values, inclusive.
+      const isInRange = function (num, min, max) {
+        if (num >= min && num <= max) {
+          return true;
+        } else {
+          return false;
+        }
+      };
+
+      // //TO DELETE: I am using the below to check if the technique I am using to find the row and column of an input element will work.
+      // let el = document.getElementsByClassName('input-row-2')[0];
+      // el = el.classList[0][el.classList[0].length - 1];
+      // alert('hello');
+      // alert(el);
+
+      //This updates the values in the sudoku grid. To be used when an onchange event occurs in an input in the grid.
+      const updateValuesInSudokuGrid = function (selector) {
+        // alert('inside udpatedValuesInSudokuGrid');
+        //The 1* is meant to coerce the string into an integer.
+        const arrayOfInputs = document.getElementsByTagName('input');
+        let num;
+        if (selector.value === '') {
+          num = selector.value;
+        } else {
+          num = 1*selector.value;
+        }
+        //The row and column values are the last character of the strings in the classList array.
+        //The last character is a number that represents the row or column of the input element.
+        //To get the last character, we subtract 1 from the length of the string in the classList array.
+        //Then, this last character has to be subtracted by 1 in order to get the index of the input element in the valuesInSudokuGrid matrix.
+        //The 1* is meant to coerce the string into an integer.
+        let row = 1*selector.classList[0][selector.classList[0].length - 1] - 1;
+        let col = 1*selector.classList[1][selector.classList[1].length - 1] - 1;
+        // alert(`num: ${num}, row: ${row}, col: ${col}`);
+        if (num === '') {
+          valuesInSudokuGrid[row][col] = '.';
+          arrayOfInputs[col + row*9].style.backgroundColor = '';
+        } else if (Number.isInteger(num) && isInRange(num, 1, 9)) {
+          valuesInSudokuGrid[row][col] = num;
+          arrayOfInputs[col + row*9].style.backgroundColor = "green";
+        }
+        // alert('is integer: ' + Number.isInteger(num));
+        // alert('is in range: ' + isInRange(num, 1, 9));
+        // alert('type of num is: ' + typeof(num));
+        // alert('type of col is: ' + typeof(col));
+        // alert('type of row is: ' + typeof(row));
+        // alert(valuesInSudokuGrid[row][col]);
+      };
+
+      // alert('script works up to here');
+
+      //This adds the udpateValuesInSudokuGrid function to an onchange event for each input element.
+      //I'm using an IIFE to avoid polluting the global namespace with the arrayOfInputs.
+      (function () {
+        // alert('IIFE has been invoked!');
+        const arrayOfInputs = document.getElementsByTagName('input');
+        // alert('last value is ' + arrayOfInputs[80].value);
+        for (selector of arrayOfInputs) {
+          // alert('inside for loop');
+          selector.addEventListener(
+            "change", 
+            function () { updateValuesInSudokuGrid(this) }
+          );
+        }
+      })();
+
+      //This function gets the solutions for the sudoku by calling the sudokuSolver function, which is in a separate file,
+      //and then updates the value attributes of the input elements accordingly.
+      const solveSudoku = function () {
+        alert('entered solveSudooku function');
+        alert('values in sudoku grid: ' + JSON.stringify(valuesInSudokuGrid));
+        const solutionMatrix = sudokuSolver(valuesInSudokuGrid);
+        alert('script works up to here');
+        alert('solution: ' + solutionMatrix);
+        const arrayOfInputs = document.getElementsByTagName('input');
+
+        //HERE
+        // for(let i = 0; i < 9; i++) {
+        //   for (let j = 0; j < 9; j++) {
+        //     arrayOfInputs[j + i*9].value = solutionMatrix[i][j];
+        //   }
+        // }
+
+        alert('This will take ' + Math.round(counterArray[0]*delay/1000/60) + 'minutes');
+
+        done[0] = false;
+      };
+      //Here we assign the solveSudoku function to the click event of the #solveSudokuButton.
+      document.querySelector("#solveSudokuButton").addEventListener("click", solveSudoku);
+
+      //TO DO: I should probably optimize the sudokuSolver (perhaps by using memoization) in order to ensure that it can solve such cases as a sudoku grid that
+      //has nothing in any space except for a 1 in the bottom right corner.
+
+      // const solveSudoku = function (inputMatrix) {       
+        // let counter = 0;
+        // alert(selectorMatrix[8][8].value);
+        // alert(selectorMatrix.length);
+        // alert(counter);
+
+        // alert(inputArray);
+        // alert(counter);
+        // alert(inputArray[8][8]);
+        // alert(inputArray.length);
+        // alert(inputArray[0].length);
+        // alert(inputArray);
+        // alert('hi there');
+        // const myNewArray = sudokuSolver(inputArray);
+        // alert('solved sudoku:');
+        // alert(x);
+        // alert(inputArray);
+        // alert(myNewArray);
+        // alert(sudoku);
+        // alert('hi');
+      // }
+
+      // row[0].addEventListener(
+      //   "mouseout", 
+      //   function() { removeBackgroundColor(row[0]) }
+      //   );
+
+      // alert('script works up to here');
+      // const myFunction = function(){
+      //   alert('2nd IIFE (that isn't really an IIFE) has been invoked!');
+      // };
+      // myFunction();
+
+      // (function(){
+      //   // all your code here
+      //   var foo = function() {};
+      //   window.onload = foo;
+      //   // ...
+      // })();
+
+      // //This copies values of matrixOfSudokuInputElements into inputMatrix. Assumes that matrixOfSudokuInputElements is a 9 by 9 matrix.
+      // const copyMatrixOfInputIntoInputMatrix = function () {
+      //   for (let i = 0; i < 9; i++) {
+      //     for (let j = 0; j < 9; j++) {
+      //       if (matrixOfSudokuInputElements[i][j].value === '.') {
+      //         continue;
+      //       } else {
+      //         inputMatrix[i][j] = matrixOfSudokuInputElements[i][j].value;
+      //       }
+      //     }
+      //   }
+      // }
+
+      //change color to slightly dark green when focused on
+      //change color to light green when number added
+      //become red if input is not integer between 1 and 9 inclusive
+      //give warning at bottom that inputs are invalid in red boxes
+      //lose color if contents number removed
+      //use button to solve by:
+        //pass sudoku to solver
+        //solve
+        //pass solutions back
+        //added numbers background should be a slightly different green? or some other color
+        //eventually: show numbers as they are being solved! :D
+      //need a button to clear the board
+      // const changeBackgroundColorToGreen = function (selector) {
+      //   selector.style.backgroundColor = "green";
+      // }
+      // const changeBackgroundColorToGreen1 = function (selector) {
+      //   row[1].style.background = "green";
+      // }
+      // const changeBackgroundColorToBlue1 = function (selector) {
+      //   row[1].style.background = "blue";
+      // }
+      // const removeBackgroundColor = function (selector) {
+      //   selector.style.backgroundColor = "";
+      // }
+      
+
+      // arrayOfSudokuInputElements[8][8].value = 1;
+
+      // let i = 1;
+      // selector = "input-row-" + (i);
+      // let row = document.getElementsByClassName(selector);
+      // row[1].style.backgroundColor = "red";
+      // row[1].style.backgroundColor = "red";
+      // row[1].addEventListener("focus", changeBackgroundColorToGreen1);
+      // row[1].addEventListener(
+      //   "mouseover", 
+      //   function() { changeBackgroundColorToBlue1(row[1]) }
+      //   );
+      // const showMiddle = function() {
+      //   alert(arrayOfSudokuInputElements[4][4].value);
+      // }
+
+
+      
+
+      // for (let i = 1; i <= 9; i++) {
+      //   selector = "input-row-" + (i);
+      //   let row = document.getElementsByClassName(selector);
+      //   for (let j = 0; j < 9; j++) {
+      //     row[j].addEventListener(
+      //       "mouseover",
+      //       function() { changeBackgroundColorToGreen(row[j]) }
+      //       );
+      //     row[j].addEventListener(
+      //       "mouseout",
+      //       function() { removeBackgroundColor(row[j]) }
+      //       );
+      //   }
+
+      // }
+    </script>
+    <script>
+      // // alert(sudoku);
+      // let selector;
+      // for (let i = 1; i <= 9; i++) {
+      //   selector = "input-row-" + (i);
+      //   let row = document.getElementsByClassName(selector);
+      //   for (let j = 0; j < 9; j++) {
+      //     row[j].addEventListener(
+      //       "mouseover",
+      //       function() { changeBackgroundColorToGreen(row[j]) }
+      //       );
+      //     row[j].addEventListener(
+      //       "mouseout",
+      //       function() { removeBackgroundColor(row[j]) }
+      //       );
+      //     row[j].addEventListener(
+      //       "focus",
+      //       function() { changeBackgroundColorToGreen(row[j]) }
+      //       );
+      //     // row[j].addEventListener(
+      //     //   "blur",
+      //     //   function() { removeBackgroundColor(row[j]) }
+      //     //   );
+          
+      //   }
+      // }
+    </script>
+  </body>
+</html>

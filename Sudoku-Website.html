@@ -269,7 +269,7 @@
       }
 
       const someFunction = function () {
-        alert('Some function invoked!');
+        //alert('Some function invoked!');
       };
       // arrayOfInputElements = document.getElementsByTagName("input");
       // arrayOfInputElements[80].addEventListener("keydown",function () {myKeydownFunction(event)});
@@ -277,7 +277,7 @@
       //This IIFE creates an event handler for each input element.
       //The event handler moves the focus per the arrow keys when they are pressed.
       (function (){
-        alert('IIFE Function invoked! Hurrah! Huzzah! Hurrah-Huzzah!');
+        //alert('IIFE Function invoked! Hurrah! Huzzah! Hurrah-Huzzah!');
         // const moveFocusIfArrowKeyPressed = function (selector, event) {
         //   if (selector.hasFocus()) {
         //     if (event.key === "ArrowUp") {
@@ -285,7 +285,7 @@
         //     }
         //   }
         // };
-        alert('IIFE works up to here abcd');
+        //alert('IIFE works up to here abcd');
         arrayOfInputElements = document.getElementsByTagName('input');
         for (let i = 0; i < 81; i++) {
           arrayOfInputElements[i].addEventListener(
@@ -332,7 +332,7 @@
         //This clears the inputArray matrix of numbers, and replaces them with dots ("."). Assumes that inputMatrix is a 9 by 9 matrix.
         //I'm using dots instead of 0's because they look better when printed.
         (function () {
-          alert('in clearing IIFE');
+          //alert('in clearing IIFE');
           for (let i =0; i < 9; i++) {
             for (let j = 0; j < 9; j++) {
               valuesInSudokuGrid[i][j] = '.';
@@ -473,10 +473,10 @@
       //This function gets the solutions for the sudoku by calling the sudokuSolver function, which is in a separate file,
       //and then updates the value attributes of the input elements accordingly.
       const solveSudoku = function () {
-        alert('entered solveSudooku function');
+        //alert('entered solveSudooku function');
         alert('values in sudoku grid: ' + JSON.stringify(valuesInSudokuGrid));
         const solutionMatrix = sudokuSolver(valuesInSudokuGrid);
-        alert('script works up to here');
+        //alert('script works up to here');
         alert('solution: ' + solutionMatrix);
         const arrayOfInputs = document.getElementsByTagName('input');
 

@@ -78,9 +78,9 @@ const printSudoku = function (sudoku) {
       }
     }
     if (row == 3 || row == 6) {
-      console.log();
+      //console.log();
     } 
-    console.log(toPrint)
+    //console.log(toPrint)
   }
 }
 
@@ -258,15 +258,15 @@ Recursive Cases
 
 // sudokuSolver(sudoku);
 
-console.log('-------------------------')
+//console.log('-------------------------')
 
 // printSudoku(sudokuStart);
 
-console.log('-------------------------')
+//console.log('-------------------------')
 
 // printSudoku(sudoku);
 
 let x = 'why hello';
-console.log('this is the new sudoku board:' + sudoku);
+//console.log('this is the new sudoku board:' + sudoku);
 
 
